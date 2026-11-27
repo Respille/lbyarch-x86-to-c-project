@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="lbyarch-x86-to-c-project/lbyarch-x86-to-c-project.vcxproj" />
+</Solution>
