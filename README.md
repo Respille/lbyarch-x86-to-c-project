@@ -1,1 +1,2 @@
-# lbyarch-x86-to-c-project
+# x86-to-C Interface Programming Project
+By Christian Gendrano, S30B
