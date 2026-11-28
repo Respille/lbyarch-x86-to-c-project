@@ -9,7 +9,7 @@
 #define MAX_FLOAT 1000.0f  // maximum value for random float
 
 extern void C_SAXPY(float a, float* x, float* y, float* z, int size);
-extern void asmhello();
+extern void x86_SAXPY(float a, float* x, float* y, float* z, int size);
 
 float* allocateArray(int size, int* error, char* name);
 float* initializeArray(int size, int* error, char* name);
@@ -19,7 +19,7 @@ void printArrayHead(float* arr, char* name);
 void resetArray(float* arr, int size);
 
 int main() {
-	srand((unsigned int)time(NULL)); // for generating random values later
+	srand((unsigned int)time(NULL)); // for generating random values
 
 	float a;
 	int error = 0; // if there has been an error allocating the arrays
@@ -36,6 +36,9 @@ int main() {
 	float* yLarge = initializeArray(N_LARGE, &error, "yLarge");
 	float* zLarge = allocateArray(N_LARGE, &error, "zLarge");
 
+	printf("\n=============== START OF TESTING ===============\n");
+
+	// SMALL VECTOR SIZE
 	printf("\nSmall vector size:\n");
 	a = makeRandomFloat();
 
@@ -47,6 +50,15 @@ int main() {
 	printArrayHead(zSmall, "C");
 	printf("Time taken for C: %f seconds\n", secondsElapsed);
 
+	resetArray(zSmall, N_SMALL);
+	startTime = clock();
+	x86_SAXPY(a, xSmall, ySmall, zSmall, N_SMALL);
+	endTime = clock();
+	secondsElapsed = (double)(endTime - startTime) / CLOCKS_PER_SEC;
+	printArrayHead(zSmall, "x86");
+	printf("Time taken for x86: %f seconds\n", secondsElapsed);
+	
+	// MEDIUM VECTOR SIZE
 	printf("\nMedium vector size:\n");
 	a = makeRandomFloat();
 
@@ -58,6 +70,15 @@ int main() {
 	printArrayHead(zMedium, "C");
 	printf("Time taken for C: %f seconds\n", secondsElapsed);
 
+	resetArray(zMedium, N_MEDIUM);
+	startTime = clock();
+	x86_SAXPY(a, xMedium, yMedium, zMedium, N_MEDIUM);
+	endTime = clock();
+	secondsElapsed = (double)(endTime - startTime) / CLOCKS_PER_SEC;
+	printArrayHead(zMedium, "x86");
+	printf("Time taken for x86: %f seconds\n", secondsElapsed);
+
+	// LARGE VECTOR SIZE
 	printf("\nLarge vector size:\n");
 	a = makeRandomFloat();
 
@@ -69,7 +90,16 @@ int main() {
 	printArrayHead(zLarge, "C");
 	printf("Time taken for C: %f seconds\n", secondsElapsed);
 
-	printf("\n");
+	resetArray(zMedium, N_MEDIUM);
+	startTime = clock();
+	x86_SAXPY(a, xLarge, yLarge, zLarge, N_LARGE);
+	endTime = clock();
+	secondsElapsed = (double)(endTime - startTime) / CLOCKS_PER_SEC;
+	printArrayHead(zLarge, "x86");
+	printf("Time taken for x86: %f seconds\n", secondsElapsed);
+
+	printf("\n=============== END OF TESTING ===============\n\n");
+
 	freeArray(&xSmall, "xSmall");
 	freeArray(&ySmall, "ySmall");
 	freeArray(&zSmall, "zSmall");
@@ -97,6 +127,7 @@ float* allocateArray(int size, int* error, char* name) {
 		*error = 1;
 	}
 
+	printf("Space successfully allocated for %s\n", name);
 	return arr;
 }
 
