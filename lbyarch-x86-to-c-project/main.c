@@ -4,7 +4,7 @@
 
 #define N_SMALL  1048576    // 2^20
 #define N_MEDIUM 16777216   // 2^24
-#define N_LARGE  1073741824 // 2^30
+#define N_LARGE  536870912  // 2^29
 #define MIN_FLOAT -1000.0f // minimum value for random float
 #define MAX_FLOAT 1000.0f  // maximum value for random float
 
