@@ -57,4 +57,4 @@ The reason why x86-64 is faster is likely because C is a higher-level programmin
 
 <img width="1381" height="469" alt="Screenshot of Program" src="https://github.com/user-attachments/assets/f9c870cc-4d46-4ce9-9bfe-0d661a3029cf" />
 
-This screenshot shows the outputs of the C kernel and the x86-64 kernel on the different vector sizes (small is 2^20, medium is 2^24, and large is 2^30), along with their execution times.
+This screenshot shows the outputs of the C kernel and the x86-64 kernel on the different vector sizes (small is 2^20, medium is 2^24, and large is 2^30), along with their execution times. It also includes a correctness check
