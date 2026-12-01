@@ -7,6 +7,8 @@ For this project, I coded the SAXPY operation in both C and x86-64 assembly, and
 
 ### Raw Data
 
+Note: The values listed in this table are execution times in seconds.
+
 |Run #  |C (n=2^20)|x86-64 (n=2^20)|C (n=2^24)|x86-64 (n=2^24)|C (n=2^29)|x86-64 (n=2^29)|
 |-------|----------|---------------|----------|---------------|----------|---------------|
 |1      |0.003     |0.001          |0.039     |0.013          |0.761     |0.330          |
@@ -57,4 +59,10 @@ The reason why x86-64 is faster is likely because C is a higher-level programmin
 
 <img width="1381" height="469" alt="Screenshot of Program" src="https://github.com/user-attachments/assets/f9c870cc-4d46-4ce9-9bfe-0d661a3029cf" />
 
-This screenshot shows the outputs of the C kernel and the x86-64 kernel on the different vector sizes (small is 2^20, medium is 2^24, and large is 2^30), along with their execution times. It also includes a correctness check
+This screenshot shows the outputs of the C kernel and the x86-64 kernel on the different vector sizes (small is 2^20, medium is 2^24, and large is 2^29), along with their execution times. The screenshot also shows the result of the correctness check. Because the program determined that the vectors outputted by the C kernel have exactly the same elements as the vectors outputted by the x86 kernel, it printed "The x86-64 kernel output is correct" for all three sizes of vectors.
+
+## Video
+
+Here is a link to a video showing the source code, compilation, and execution of the project.
+
+https://youtu.be/IUiCfYc-pNg
