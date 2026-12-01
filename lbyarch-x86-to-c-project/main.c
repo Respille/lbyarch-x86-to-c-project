@@ -8,15 +8,15 @@
 #define MIN_FLOAT -1000.0f // minimum value for random float
 #define MAX_FLOAT 1000.0f  // maximum value for random float
 
-extern void C_SAXPY(float a, float* x, float* y, float* z, int size);
-extern void x86_SAXPY(float a, float* x, float* y, float* z, int size);
+extern void C_SAXPY(float a, float* x, float* y, float* z, int n);
+extern void x86_SAXPY(float a, float* x, float* y, float* z, int n);
 
 float* allocateArray(int size, int* error, char* name);
 float* initializeArray(int size, int* error, char* name);
 void freeArray(float** array, char* name);
 float makeRandomFloat();
 void printArrayHead(float* arr, char* name);
-void resetArray(float* arr, int size);
+void doCorrectnessCheck(float* arr_C, float* arr_x86, int size);
 
 int main() {
 	srand((unsigned int)time(NULL)); // for generating random values
@@ -28,13 +28,16 @@ int main() {
 
 	float* xSmall = initializeArray(N_SMALL, &error, "xSmall");
 	float* ySmall = initializeArray(N_SMALL, &error, "ySmall");
-	float* zSmall = allocateArray(N_SMALL, &error, "zSmall");
+	float* zSmall_C = allocateArray(N_SMALL, &error, "zSmall_C");
+	float* zSmall_x86 = allocateArray(N_SMALL, &error, "zSmall_x86");
 	float* xMedium = initializeArray(N_MEDIUM, &error, "xMedium");
 	float* yMedium = initializeArray(N_MEDIUM, &error, "yMedium");
-	float* zMedium = allocateArray(N_MEDIUM, &error, "zMedium");
+	float* zMedium_C = allocateArray(N_MEDIUM, &error, "zMedium_C");
+	float* zMedium_x86 = allocateArray(N_MEDIUM, &error, "zMedium_x86");
 	float* xLarge = initializeArray(N_LARGE, &error, "xLarge");
 	float* yLarge = initializeArray(N_LARGE, &error, "yLarge");
-	float* zLarge = allocateArray(N_LARGE, &error, "zLarge");
+	float* zLarge_C = allocateArray(N_LARGE, &error, "zLarge_C");
+	float* zLarge_x86 = allocateArray(N_LARGE, &error, "zLarge_x86");
 
 	printf("\n=============== START OF TESTING ===============\n");
 
@@ -42,73 +45,73 @@ int main() {
 	printf("\nSmall vector size:\n");
 	a = makeRandomFloat();
 
-	resetArray(zSmall, N_SMALL);
 	startTime = clock();
-	C_SAXPY(a, xSmall, ySmall, zSmall, N_SMALL);
+	C_SAXPY(a, xSmall, ySmall, zSmall_C, N_SMALL);
 	endTime = clock();
 	secondsElapsed = (double)(endTime - startTime) / CLOCKS_PER_SEC;
-	printArrayHead(zSmall, "C");
+	printArrayHead(zSmall_C, "C");
 	printf("Time taken for C: %f seconds\n", secondsElapsed);
 
-	resetArray(zSmall, N_SMALL);
 	startTime = clock();
-	x86_SAXPY(a, xSmall, ySmall, zSmall, N_SMALL);
+	x86_SAXPY(a, xSmall, ySmall, zSmall_x86, N_SMALL);
 	endTime = clock();
 	secondsElapsed = (double)(endTime - startTime) / CLOCKS_PER_SEC;
-	printArrayHead(zSmall, "x86");
+	printArrayHead(zSmall_x86, "x86");
 	printf("Time taken for x86: %f seconds\n", secondsElapsed);
+	doCorrectnessCheck(zSmall_C, zSmall_x86, N_SMALL);
 	
 	// MEDIUM VECTOR SIZE
 	printf("\nMedium vector size:\n");
 	a = makeRandomFloat();
 
-	resetArray(zMedium, N_MEDIUM);
 	startTime = clock();
-	C_SAXPY(a, xMedium, yMedium, zMedium, N_MEDIUM);
+	C_SAXPY(a, xMedium, yMedium, zMedium_C, N_MEDIUM);
 	endTime = clock();
 	secondsElapsed = (double)(endTime - startTime) / CLOCKS_PER_SEC;
-	printArrayHead(zMedium, "C");
+	printArrayHead(zMedium_C, "C");
 	printf("Time taken for C: %f seconds\n", secondsElapsed);
 
-	resetArray(zMedium, N_MEDIUM);
 	startTime = clock();
-	x86_SAXPY(a, xMedium, yMedium, zMedium, N_MEDIUM);
+	x86_SAXPY(a, xMedium, yMedium, zMedium_x86, N_MEDIUM);
 	endTime = clock();
 	secondsElapsed = (double)(endTime - startTime) / CLOCKS_PER_SEC;
-	printArrayHead(zMedium, "x86");
+	printArrayHead(zMedium_x86, "x86");
 	printf("Time taken for x86: %f seconds\n", secondsElapsed);
+	doCorrectnessCheck(zMedium_C, zMedium_x86, N_MEDIUM);
 
 	// LARGE VECTOR SIZE
 	printf("\nLarge vector size:\n");
 	a = makeRandomFloat();
 
-	resetArray(zMedium, N_MEDIUM);
 	startTime = clock();
-	C_SAXPY(a, xLarge, yLarge, zLarge, N_LARGE);
+	C_SAXPY(a, xLarge, yLarge, zLarge_C, N_LARGE);
 	endTime = clock();
 	secondsElapsed = (double)(endTime - startTime) / CLOCKS_PER_SEC;
-	printArrayHead(zLarge, "C");
+	printArrayHead(zLarge_C, "C");
 	printf("Time taken for C: %f seconds\n", secondsElapsed);
 
-	resetArray(zMedium, N_MEDIUM);
 	startTime = clock();
-	x86_SAXPY(a, xLarge, yLarge, zLarge, N_LARGE);
+	x86_SAXPY(a, xLarge, yLarge, zLarge_x86, N_LARGE);
 	endTime = clock();
 	secondsElapsed = (double)(endTime - startTime) / CLOCKS_PER_SEC;
-	printArrayHead(zLarge, "x86");
+	printArrayHead(zLarge_x86, "x86");
 	printf("Time taken for x86: %f seconds\n", secondsElapsed);
+	doCorrectnessCheck(zLarge_C, zLarge_x86, N_LARGE);
 
 	printf("\n=============== END OF TESTING ===============\n\n");
 
 	freeArray(&xSmall, "xSmall");
 	freeArray(&ySmall, "ySmall");
-	freeArray(&zSmall, "zSmall");
+	freeArray(&zSmall_C, "zSmall_C");
+	freeArray(&zSmall_x86, "zSmall_x86");
 	freeArray(&xMedium, "xMedium");
 	freeArray(&yMedium, "yMedium");
-	freeArray(&zMedium, "zMedium");
+	freeArray(&zMedium_C, "zMedium_C");
+	freeArray(&zMedium_x86, "zMedium_x86");
 	freeArray(&xLarge, "xLarge");
 	freeArray(&yLarge, "yLarge");
-	freeArray(&zLarge, "zLarge");
+	freeArray(&zLarge_C, "zLarge_C");
+	freeArray(&zLarge_x86, "zLarge_x86");
 
 	return 0;
 }
@@ -171,9 +174,13 @@ void printArrayHead(float* arr, char* name) {
 	printf("\n");
 }
 
-// Sets all elements in an array to 0
-void resetArray(float* arr, int size) {
+// Checks if x86 array matches C array completely
+void doCorrectnessCheck(float* arr_C, float* arr_x86, int size) {
 	for (int i = 0; i < size; i++) {
-		arr[i] = 0.0;
+		if (arr_C[i] != arr_x86[i]) {
+			printf("The x86-64 kernel output is incorrect\n");
+			return;
+		}
 	}
+	printf("The x86-64 kernel output is correct\n");
 }
