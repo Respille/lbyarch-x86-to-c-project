@@ -39,6 +39,11 @@ int main() {
 	float* zLarge_C = allocateArray(N_LARGE, &error, "zLarge_C");
 	float* zLarge_x86 = allocateArray(N_LARGE, &error, "zLarge_x86");
 
+	if (error) {
+		printf("Exiting program due to error\n");
+		return 1;
+	}
+
 	printf("\n=============== START OF TESTING ===============\n");
 
 	// SMALL VECTOR SIZE
